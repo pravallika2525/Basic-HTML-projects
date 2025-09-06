@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCQ Quiz App</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxCz8VC7lcewRgev1heLr1N0TnvJNyevUjEg&s");
+      background-repeat: no-repeat;
+      background-size: cover;
+      margin: 0;
+    }
+    body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5JcjSbAoDhLhNxVNmeRqHGY6P9UR_1Ag4Vg&s");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+/* Quiz container stays on top */
+.quiz-container {
+  margin-top: 100px;
+  width: 500px;
+  background: rgba(255,255,255,0.9); /* slightly transparent */
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.25);
+  animation: fadeIn 0.8s ease-in-out;
+  text-align: center;
+  margin-left: 100px;
+  z-index: 1;
+  position: relative;
+}
+   
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .options {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      background: #f5f5f5;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    label:hover {
+      background: #e0e0e0;
+    }
+    input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #6a5acd;
+      transform: scale(1.2);
+    }
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 18px;
+      border: none;
+      background: #6a5acd;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      flex: 1;
+      transition: transform 0.2s, background 0.3s;
+    }
+    button:hover {
+      background: #5941c6;
+      transform: scale(1.05);
+    }
+    #score {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    .topic-btn {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      background: #6a5acd;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .topic-btn:hover {
+      background: #5941c6;
+      transform: scale(1.05);
+    }
+    img{
+        width: auto;
+        height: 500px;
+    }
+    .main{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+    <div class="main">
+  <div class="quiz-container" id="quizContainer">
+    <h2>Select a Quiz Topic</h2>
+    <button class="topic-btn" onclick="startQuiz('java')">☕ Java</button>
+    <button class="topic-btn" onclick="startQuiz('htmlcss')">🌐 HTML & CSS</button>
+    <button class="topic-btn" onclick="startQuiz('python')">🐍 Python</button>
+    </div>
+    <div class="image">
+    <!-- Image added at the bottom -->
+    <img src="https://www.kidsclubhq.com/uploads/Kids%20Quiz%20Time.png" 
+         alt="Quiz Time" 
+         style="width:100%; margin-top:20px; border-radius:10px;">
+</div>
+    </div>
+  <script>
+    const quizData = {
+      java: [
+        { question: "☕ Who developed Java?", options: ["Microsoft", "Sun Microsystems", "Google", "Apple"], answer: "Sun Microsystems" },
+        { question: "📦 Which keyword is used to inherit a class in Java?", options: ["this", "super", "extends", "implements"], answer: "extends" },
+        { question: "⚡ Which is not a Java feature?", options: ["Object-Oriented", "Platform Independent", "Pointer Arithmetic", "Robust"], answer: "Pointer Arithmetic" }
+      ],
+      htmlcss: [
+        { question: "🌐 HTML stands for?", options: ["Hyper Text Makeup Language", "Hyper Text Markup Language", "High Tool Markup Language", "Hyperlink Text Mark Language"], answer: "Hyper Text Markup Language" },
+        { question: "🎨 Which CSS property controls text size?", options: ["font-size", "text-style", "text-size", "font-style"], answer: "font-size" },
+        { question: "🏗️ Which tag is used for the largest heading in HTML?", options: ["&lt;h6&gt;", "&lt;h3&gt;", "&lt;h1&gt;", "&lt;head&gt;"], answer: "&lt;h1&gt;" }
+      ],
+      python: [
+        { question: "🐍 Who developed Python?", options: ["James Gosling", "Bjarne Stroustrup", "Guido van Rossum", "Dennis Ritchie"], answer: "Guido van Rossum" },
+        { question: "📜 Which symbol is used for comments in Python?", options: ["//", "#", "/* */", "&lt;!-- --&gt;"], answer: "#" },
+        { question: "🔢 Which of the following is a Python data type?", options: ["integer", "float", "list", "All of the above"], answer: "All of the above" }
+      ]
+    };
+
+    let currentTopic = null;
+    let currentQuestion = 0;
+    let userAnswers = [];
+    let questions = [];
+
+    function startQuiz(topic) {
+      currentTopic = topic;
+      questions = quizData[topic];
+      currentQuestion = 0;
+      userAnswers = Array(questions.length).fill(null);
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      const quizContainer = document.getElementById("quizContainer");
+      quizContainer.innerHTML = `
+        <h2>${q.question}</h2>
+        <form id="quizForm">
+          <div class="options" id="options"></div>
+          <div class="buttons">
+            <button type="button" id="prevBtn" onclick="previousQuestion()">Previous</button>
+            <button type="button" id="nextBtn" onclick="nextQuestion()">Next</button>
+          </div>
+        </form>
+        <p id="score"></p>
+      `;
+
+      const optionsDiv = document.getElementById("options");
+      q.options.forEach(option => {
+        const label = document.createElement("label");
+        const isChecked = userAnswers[currentQuestion] === option ? "checked" : "";
+        label.innerHTML = `<input type="radio" name="answer" value="${option}" ${isChecked}> ${option}`;
+        optionsDiv.appendChild(label);
+      });
+
+      // Handle button visibility/text
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+
+      if (currentQuestion === 0) {
+        prevBtn.style.display = "none";
+      } else {
+        prevBtn.style.display = "block";
+      }
+
+      if (currentQuestion === questions.length - 1) {
+        nextBtn.innerText = "Submit";
+      } else {
+        nextBtn.innerText = "Next";
+      }
+    }
+
+    function nextQuestion() {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      if (!selected) {
+        alert("⚠ Please select an option!");
+        return;
+      }
+
+      userAnswers[currentQuestion] = selected.value;
+
+      if (currentQuestion === questions.length - 1) {
+        // Submit quiz
+        let score = 0;
+        questions.forEach((q, i) => {
+          if (userAnswers[i] === q.answer) score++;
+        });
+
+        document.getElementById("quizContainer").innerHTML = `
+          <h2>🎉 Quiz Finished</h2>
+          <p>Your Score: ${score} / ${questions.length}</p>
+          <button onclick="location.reload()">🔄 Restart</button>
+        `;
+      } else {
+        currentQuestion++;
+        loadQuestion();
+      }
+    }
+
+    function previousQuestion() {
+      if (currentQuestion > 0) {
+        const selected = document.querySelector('input[name="answer"]:checked');
+        if (selected) {
+          userAnswers[currentQuestion] = selected.value;
+        }
+        currentQuestion--;
+        loadQuestion();
+      }
+    }
+  </script>
+</body>
+</html>
